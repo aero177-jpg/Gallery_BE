@@ -7,33 +7,6 @@ const cors = require("cors");
 const { authenticate } = require("./middleware");
 
 const {
-  getUsers,
-  createUser,
-  getUserByEpost,
-} = require("./services/database-brukere");
-
-const {
-  getBudgetsByEmail,
-  createBudget,
-  deleteBudget,
-  updateBudget,
-} = require("./services/database-budsjett");
-
-const {
-  lagNyKategori,
-  slettKategori,
-  endreKategori,
-  getKatsByBudsjettID,
-} = require("./services/database-kategori");
-
-const {
-  slettBudsjettpost,
-  endreBudsjettpost,
-  lagNyBudsjettpost,
-  getBudsjettposter,
-} = require("./services/database-budsjettpost");
-
-const {
   getPhotosByUserID,
   addPhotos,
   deletePhotos,
