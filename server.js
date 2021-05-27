@@ -7,38 +7,19 @@ const cors = require("cors");
 const { authenticate } = require("./middleware");
 
 const {
-  getUsers,
-  createUser,
-  getUserByEpost,
-} = require("./services/database-brukere");
-
-const {
-  getBudgetsByEmail,
-  createBudget,
-  deleteBudget,
-  updateBudget,
-} = require("./services/database-budsjett");
-
-const {
-  lagNyKategori,
-  slettKategori,
-  endreKategori,
-  getKatsByBudsjettID,
-} = require("./services/database-kategori");
-
-const {
-  slettBudsjettpost,
-  endreBudsjettpost,
-  lagNyBudsjettpost,
-  getBudsjettposter,
-} = require("./services/database-budsjettpost");
-
-const {
   getPhotosByUserID,
   addPhotos,
   deletePhotos,
   updatePhotos,
 } = require("./services/database-photos");
+
+const {
+  createRelationPhotosAlbums,
+  getAlbumsByUserID,
+  createAlbum,
+  deleteBudget,
+  updateBudget,
+} = require("./services/database-albums");
 
 const port = process.env.PORT || "3000";
 const secret = "somethingverysecret1234";
@@ -62,10 +43,39 @@ app.get("/getphotos/:userID", async (req, res) => {
   const photoIdArray = await getPhotosByUserID(userID);
   res.send(photoIdArray);
 });
+app.delete("/removephotos", async (req, res) => {
+  const { photoIdArray } = req.body;
+  const removedPhotos = await deletePhotos(photoIdArray);
+  res.send({ removedPhotos });
+});
 
 app.listen(port, () => {
   console.log(`budget API listening on ${port}`);
 });
+//----------------------------------album
+
+app.get("/getalbums/:userID", async (req, res) => {
+  const { userID } = req.params;
+  const albumIDArray = await getAlbumsByUserID(userID);
+  res.send(albumIDArray);
+});
+
+app.post("/albums", async (req, res) => {
+  const { title, userID } = req.body;
+  const newAlbum = await createAlbum(title, userID);
+  res.send({ newAlbum });
+});
+
+app.post("/addtoalbums", async (req, res) => {
+  const { photoIdArray, addToAlbumIdArray } = req.body;
+  const newPhotoIdArray = await createRelationPhotosAlbums(
+    photoIdArray,
+    addToAlbumIdArray
+  );
+  res.send({ newPhotoIdArray });
+});
+
+//-----------------------------------
 
 app.get("/bruker", async (req, res, next) => {
   try {

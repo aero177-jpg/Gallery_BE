@@ -34,8 +34,8 @@ function createRelationBudgetUser(budsjettID, epost) {
 }
 
 function addPhotos(userID, photoIdArray) {
-  console.log(userID);
-  console.log(photoIdArray);
+  // console.log(userID);
+  // console.log(photoIdArray);
 
   let thisArr = photoIdArray.map(
     (key) => `("${key.id}", ${userID}, "${key.ratio}")`
@@ -57,12 +57,15 @@ function addPhotos(userID, photoIdArray) {
     .then(([result]) => result[0]);
 }
 
-function deletePhotos(budsjettID) {
+function deletePhotos(photoIdArray) {
+  let thisArr = photoIdArray.map((key) => `"${key}"`);
+  let fixedArr = thisArr.join();
+  console.log(fixedArr);
   return database.promise().query(
     `
-        DELETE FROM budsjett WHERE ID = ?;
+        DELETE FROM photos WHERE photoID in  (${fixedArr});
       `,
-    [budsjettID]
+    []
   );
 }
 
